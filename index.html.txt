@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Такси Енакиево</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="map"></div>
+
+<!-- Панель -->
+<div class="panel">
+
+  <div class="role-switch">
+    <button id="passengerBtn" class="active">Пассажир</button>
+    <button id="driverBtn">Водитель</button>
+  </div>
+
+  <!-- Пассажир -->
+  <div id="passengerUI">
+    <input id="from" placeholder="Откуда (Енакиево)">
+    <input id="to" placeholder="Куда (Енакиево)">
+    <div id="price">Стоимость: —</div>
+    <button id="orderBtn">🚕 Заказать такси</button>
+  </div>
+
+  <!-- Водитель -->
+  <div id="driverUI" style="display:none;">
+    <button id="onlineBtn">🟢 Выйти на линию</button>
+    <div id="driverOrder"></div>
+  </div>
+
+  <!-- Поездка -->
+  <div id="tripUI" style="display:none;">
+    <div id="tripStatus">🚕 Поездка</div>
+    <button onclick="sendMessage()">💬 Написать</button>
+    <button class="danger" onclick="sos()">🚨 SOS</button>
+    <button onclick="finishTrip()">✅ Завершить</button>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

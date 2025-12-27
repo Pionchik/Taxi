@@ -1,0 +1,63 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0f0f10;
+  color: #fff;
+  font-family: system-ui;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+.panel {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding: 16px;
+  background: #1c1c1e;
+  border-radius: 20px 20px 0 0;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  margin-bottom: 8px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 6px;
+  border-radius: 14px;
+  border: none;
+  font-size: 16px;
+  background: #2aabee;
+  color: #fff;
+}
+
+button.danger {
+  background: #ff3b30;
+}
+
+.role-switch {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.role-switch button {
+  background: #333;
+}
+
+.role-switch .active {
+  background: #2aabee;
+}
+
+#price {
+  opacity: 0.8;
+  margin-bottom: 4px;
+}

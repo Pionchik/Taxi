@@ -1,0 +1,116 @@
+const tg = window.Telegram?.WebApp;
+if (tg) tg.expand();
+
+let map, route;
+let role = 'passenger';
+let drivers = [];
+let activeOrder = null;
+let driverOnline = false;
+
+const ENAKIEVO = [48.2336, 38.2114];
+const BOUNDS = [[48.15,38.10],[48.32,38.35]];
+
+ymaps.ready(() => {
+  map = new ymaps.Map('map', {
+    center: ENAKIEVO,
+    zoom: 13,
+    controls: []
+  });
+
+  new ymaps.SuggestView('from', { boundedBy: BOUNDS });
+  new ymaps.SuggestView('to', { boundedBy: BOUNDS });
+
+  generateDrivers();
+});
+
+// ---------- Роли ----------
+passengerBtn.onclick = () => setRole('passenger');
+driverBtn.onclick = () => setRole('driver');
+
+function setRole(r) {
+  role = r;
+  passengerBtn.classList.toggle('active', r==='passenger');
+  driverBtn.classList.toggle('active', r==='driver');
+  passengerUI.style.display = r==='passenger'?'block':'none';
+  driverUI.style.display = r==='driver'?'block':'none';
+}
+
+// ---------- Фейковые водители ----------
+function generateDrivers() {
+  for (let i=0;i<4;i++) {
+    const c = [
+      ENAKIEVO[0]+(Math.random()-0.5)*0.04,
+      ENAKIEVO[1]+(Math.random()-0.5)*0.04
+    ];
+    const p = new ymaps.Placemark(c,{iconCaption:'🚗'});
+    drivers.push({coords:c, placemark:p});
+    map.geoObjects.add(p);
+  }
+}
+
+// ---------- Заказ ----------
+orderBtn.onclick = () => {
+  const from = fromInput.value;
+  const to = toInput.value;
+  if (!from || !to) return alert('Введите адреса');
+
+  if (route) map.geoObjects.remove(route);
+
+  route = new ymaps.multiRouter.MultiRoute({
+    referencePoints:[from,to],
+    params:{routingMode:'auto'}
+  });
+
+  route.model.events.add('requestsuccess',()=>{
+    const r = route.getActiveRoute();
+    const km = r.properties.get('distance').value/1000;
+    const price = Math.round(120+km*22);
+    priceDiv.innerText = `💰 ${price} ₽`;
+    activeOrder = {price};
+    alert('Ищем водителя…');
+    simulateAccept();
+  });
+
+  map.geoObjects.add(route);
+};
+
+// ---------- Водитель принимает ----------
+function simulateAccept() {
+  setTimeout(()=>{
+    alert('🚗 Водитель найден');
+    passengerUI.style.display='none';
+    tripUI.style.display='block';
+  },2000);
+}
+
+// ---------- Водитель ----------
+onlineBtn.onclick = ()=>{
+  driverOnline=!driverOnline;
+  onlineBtn.innerText=driverOnline?'🔴 Выйти':'🟢 Выйти на линию';
+
+  if(driverOnline){
+    driverOrder.innerHTML=`
+      <div>📦 Новый заказ</div>
+      <button onclick="accept()">Принять</button>`;
+  } else driverOrder.innerHTML='';
+};
+
+function accept(){
+  driverOrder.innerHTML='';
+  tripUI.style.display='block';
+}
+
+// ---------- Поездка ----------
+function sendMessage(){
+  alert('💬 Чат (заглушка)');
+}
+
+function sos(){
+  alert('🚨 SOS отправлен модератору');
+}
+
+function finishTrip(){
+  alert('✅ Поездка завершена');
+  tripUI.style.display='none';
+  passengerUI.style.display='block';
+}
